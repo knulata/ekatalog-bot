@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terima Kasih — e-Katalog Bot</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="thankyou-page">
+    <h1>Terima Kasih! 🎉</h1>
+    <p class="subtitle">Data Anda sudah siap. Download atau salin untuk digunakan di e-Katalog LKPP.</p>
+
+    <!-- Profile Section -->
+    <div class="thankyou-section hidden" id="profilSection">
+      <h3>🏢 Profil Perusahaan</h3>
+      <div id="profilContent"></div>
+      <div class="download-btns mt-2">
+        <button class="download-btn" onclick="downloadProfil()">📥 Download XLSX</button>
+        <button class="download-btn" onclick="copyProfil()">📋 Salin Teks</button>
+      </div>
+    </div>
+
+    <!-- Products Section -->
+    <div class="thankyou-section hidden" id="produkSection">
+      <h3>📦 Daftar Produk</h3>
+      <div id="produkContent"></div>
+      <div class="download-btns mt-2">
+        <button class="download-btn" onclick="downloadProduk('xlsx')">📥 Download XLSX</button>
+        <button class="download-btn" onclick="downloadProduk('csv')">📥 Download CSV</button>
+        <button class="download-btn" onclick="copyProduk()">📋 Salin Teks</button>
+      </div>
+    </div>
+
+    <!-- Document Check Section -->
+    <div class="thankyou-section hidden" id="dokumenSection">
+      <h3>📋 Hasil Cek Dokumen</h3>
+      <div id="dokumenContent"></div>
+    </div>
+
+    <!-- WhatsApp CTA -->
+    <a class="wa-cta-btn" href="https://wa.me/628131102445?text=Halo%2C%20saya%20sudah%20menggunakan%20e-Katalog%20Bot%20dan%20butuh%20bantuan%20lanjutan" target="_blank" rel="noopener">
+      💬 Butuh Bantuan? Chat WhatsApp
+    </a>
+
+    <p class="mt-2" style="color: var(--text-secondary); font-size: 0.85rem;">
+      <a href="/">← Kembali ke e-Katalog Bot</a>
+    </p>
+  </div>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="/js/export.js"></script>
+  <script>
+    let storedProfil = null;
+    let storedProducts = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load profile data
+      const profilData = sessionStorage.getItem('ekatalog_profil');
+      if (profilData) {
+        storedProfil = JSON.parse(profilData);
+        const section = document.getElementById('profilSection');
+        section.classList.remove('hidden');
+
+        let html = '';
+        const fields = [
+          ['Nama', storedProfil.nama],
+          ['Bentuk Usaha', storedProfil.bentukUsaha],
+          ['Alamat', storedProfil.alamat],
+          ['NPWP', storedProfil.npwp],
+          ['NIB', storedProfil.nib],
+          ['Telepon', storedProfil.telepon],
+          ['Email', storedProfil.email],
+          ['Direktur', storedProfil.direktur],
+          ['KBLI', storedProfil.kbli]
+        ];
+        fields.forEach(([label, val]) => {
+          if (val) html += '<p><strong>' + label + ':</strong> ' + val + '</p>';
+        });
+        document.getElementById('profilContent').innerHTML = html;
+      }
+
+      // Load products data
+      const produkData = sessionStorage.getItem('ekatalog_products');
+      if (produkData) {
+        storedProducts = JSON.parse(produkData);
+        const section = document.getElementById('produkSection');
+        section.classList.remove('hidden');
+
+        let html = '';
+        storedProducts.forEach((p, i) => {
+          html += '<p><strong>' + (i + 1) + '. ' + (p.nama || '-') + '</strong> — Rp ' + (p.harga || '-') + '</p>';
+        });
+        document.getElementById('produkContent').innerHTML = html;
+      }
+
+      // Load document check data
+      const dokData = sessionStorage.getItem('ekatalog_dokumen');
+      if (dokData) {
+        const results = JSON.parse(dokData);
+        const section = document.getElementById('dokumenSection');
+        section.classList.remove('hidden');
+
+        const docs = [
+          ['nib', 'NIB'], ['npwp', 'NPWP'], ['akta', 'Akta Pendirian'],
+          ['siup', 'SIUP/IUMK'], ['tkdn', 'TKDN'], ['sni', 'SNI'], ['rekening', 'Rekening Bank']
+        ];
+        let html = '';
+        docs.forEach(([id, name]) => {
+          const icon = results[id] ? '✅' : '❌';
+          html += '<p>' + icon + ' ' + name + '</p>';
+        });
+        document.getElementById('dokumenContent').innerHTML = html;
+      }
+    });
+
+    function downloadProfil() {
+      if (storedProfil) exportProfile(storedProfil);
+    }
+
+    function copyProfil() {
+      if (storedProfil) {
+        navigator.clipboard.writeText(profileToText(storedProfil));
+        alert('Profil tersalin ke clipboard!');
+      }
+    }
+
+    function downloadProduk(format) {
+      if (storedProducts) exportProducts(storedProducts, format);
+    }
+
+    function copyProduk() {
+      if (storedProducts) {
+        navigator.clipboard.writeText(productsToText(storedProducts));
+        alert('Data produk tersalin ke clipboard!');
+      }
+    }
+  </script>
+</body>
+</html>
