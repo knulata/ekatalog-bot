@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>e-Katalog Bot — Bantuan Daftar e-Katalog LKPP</title>
-  <meta name="description" content="Panduan interaktif untuk mendaftar dan mengelola produk di e-Katalog LKPP. Cek dokumen, buat profil perusahaan, dan buat halaman produk.">
+  <title>SiapKatalog — Bantuan Daftar e-Katalog LKPP</title>
+  <meta name="description" content="SiapKatalog: panduan interaktif untuk mendaftar dan mengelola produk di e-Katalog LKPP. Cek dokumen, buat profil perusahaan, dan siapkan halaman produk lewat chat.">
   <link rel="stylesheet" href="/css/style.css">
   <!-- GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER"></script>
@@ -19,10 +19,11 @@
 
   <!-- Hero -->
   <section class="hero">
+    <div class="brand">SiapKatalog</div>
     <h1>Mau jualan ke pemerintah?<br>Kami bantu daftar e-Katalog LKPP.</h1>
     <p>Cek kesiapan dokumen, buat profil perusahaan, dan siapkan halaman produk — semua lewat chat.</p>
     <button class="hero-cta" onclick="document.querySelector('.flow-selector').scrollIntoView({behavior:'smooth'})">
-      Mulai Sekarang
+      Mulai Gratis
     </button>
   </section>
 
@@ -50,7 +51,7 @@
     <div class="chat-header">
       <div class="avatar">🤖</div>
       <div>
-        <div class="name">e-Katalog Bot</div>
+        <div class="name">SiapKatalog</div>
         <div class="status">Online</div>
       </div>
       <button class="back-btn" onclick="resetChat()" title="Kembali">✕</button>
@@ -59,6 +60,64 @@
     <div class="chat-input-area" id="chatInputArea">
       <input type="text" id="chatInput" placeholder="Ketik pesan..." autocomplete="off">
       <button class="send-btn" id="sendBtn" onclick="handleSend()">➤</button>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="pricing-inner">
+      <h2>Pilih cara Anda daftar e-Katalog</h2>
+      <p class="pricing-sub">Mulai gratis dengan bot, atau biar tim kami yang urus semua.</p>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="tier">DIY</div>
+          <div class="price"><span class="amount">Gratis</span></div>
+          <ul class="features">
+            <li>✅ Cek kesiapan dokumen</li>
+            <li>✅ Buat profil perusahaan</li>
+            <li>✅ Format produk via AI</li>
+            <li>✅ Download XLSX/CSV</li>
+            <li>❌ Pendampingan personal</li>
+          </ul>
+          <button class="pricing-cta secondary" onclick="document.querySelector('.flow-selector').scrollIntoView({behavior:'smooth'})">
+            Mulai dengan Bot
+          </button>
+        </div>
+
+        <div class="pricing-card popular">
+          <div class="badge">Paling Populer</div>
+          <div class="tier">Pendampingan</div>
+          <div class="price"><span class="amount">Rp 1,5 jt</span><span class="unit">mulai dari</span></div>
+          <ul class="features">
+            <li>✅ Semua fitur DIY</li>
+            <li>✅ Konsultasi WhatsApp 1-on-1</li>
+            <li>✅ Review profil & produk oleh tim</li>
+            <li>✅ Bantuan upload ke LKPP</li>
+            <li>✅ Garansi revisi</li>
+          </ul>
+          <a class="pricing-cta primary" href="https://wa.me/628131102445?text=Halo%2C%20saya%20tertarik%20paket%20Pendampingan%20SiapKatalog" target="_blank" rel="noopener">
+            Konsultasi via WhatsApp
+          </a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="tier">Done-for-You</div>
+          <div class="price"><span class="amount">Rp 5 jt</span><span class="unit">mulai dari</span></div>
+          <ul class="features">
+            <li>✅ Tim kami urus semua</li>
+            <li>✅ Pendaftaran dari A-Z</li>
+            <li>✅ Submit ke LKPP atas nama Anda</li>
+            <li>✅ Update produk berkala</li>
+            <li>✅ Dukungan tender pertama</li>
+          </ul>
+          <a class="pricing-cta secondary" href="https://wa.me/628131102445?text=Halo%2C%20saya%20tertarik%20paket%20Done-for-You%20SiapKatalog" target="_blank" rel="noopener">
+            Hubungi Tim Sales
+          </a>
+        </div>
+      </div>
+
+      <p class="pricing-note">Harga final tergantung jumlah produk dan kategori usaha. Konsultasi awal gratis.</p>
     </div>
   </section>
 

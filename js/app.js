@@ -1,4 +1,4 @@
-/* ===== e-Katalog Bot — State Machines for All 3 Flows ===== */
+/* ===== SiapKatalog — State Machines for All 3 Flows ===== */
 
 let currentFlow = null;
 let flowState = {};
